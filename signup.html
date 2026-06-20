@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Signup</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+<h2>Sign Up</h2>
+
+<input type="text" id="user" placeholder="Username"><br>
+<input type="password" id="pass" placeholder="Password"><br>
+
+<button onclick="signup()">Register</button><br>
+<button onclick="window.location.href='index.html'">Back</button>
+</div>
+
+<script>
+function signup() {
+    let u = user.value;
+    let p = pass.value;
+
+    if(u === "" || p === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    let pattern = /^[A-Za-z0-9]+$/;
+    if(!pattern.test(u)) {
+        alert("Username must contain only letters and numbers");
+        return;
+    }
+
+    // Check if username already exists BEFORE saving
+    if(localStorage.getItem(u)) {
+        alert("Username already exists!");
+        return;
+    }
+
+    // Save the new user
+    localStorage.setItem(u, p);
+    alert("Account created!");
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

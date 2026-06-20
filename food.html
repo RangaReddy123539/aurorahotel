@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Food Order</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+<h2>Food Order</h2>
+
+<div class="food-item" onclick="orderFood('Biryani')">
+<img src="https://ministryofcurry.com/wp-content/uploads/2024/06/chicken-biryani-5.jpg">
+<p>Biryani</p>
+</div>
+
+<div class="food-item" onclick="orderFood('Dosa')">
+<img src="https://www.awesomecuisine.com/wp-content/uploads/2009/06/Plain-Dosa.jpg">
+<p>Dosa</p>
+</div>
+
+<div class="food-item" onclick="orderFood('Paneer Butter Masala')">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjQqprzGvQsVM_OXFlszaO8jGvdMnEq9bhew&s">
+<p>Paneer Butter Masala</p>
+</div>
+
+<div class="food-item" onclick="orderFood('Chicken Curry')">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpY6Vjt8xmksn3J9yADjrkTQNnoSN41YBOQQ&s">
+<p>Chicken Curry</p>
+</div>
+
+<div class="food-item" onclick="orderFood('Ice Cream')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Ice_cream_with_whipped_cream%2C_chocolate_syrup%2C_and_a_wafer_%28cropped%29.jpg/500px-Ice_cream_with_whipped_cream%2C_chocolate_syrup%2C_and_a_wafer_%28cropped%29.jpg">
+<p>Ice Cream</p>
+</div>
+
+<br><br>
+<p id="msg"></p>
+
+<button onclick="window.location.href='home.html'">Back</button>
+</div>
+
+<script>
+let currentUser = localStorage.getItem("currentUser");
+
+function orderFood(item){
+    let room = prompt("Enter your Room ID:");
+    if(!room){
+        alert("Room ID required");
+        return;
+    }
+
+    let orders = JSON.parse(localStorage.getItem("food_"+currentUser)) || [];
+    orders.push({room: room, item: item});
+
+    localStorage.setItem("food_"+currentUser, JSON.stringify(orders));
+
+    document.getElementById("msg").innerText =
+    item + " ordered successfully for Room " + room;
+}
+</script>
+
+</body>
+</html>

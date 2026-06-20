@@ -1,0 +1,138 @@
+<html>
+<head>
+<title>Booking</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+<h2>Book Room</h2>
+
+<p id="branchName"></p>
+
+<input type="date" id="date"><br>
+
+<h3>Select Room</h3>
+<div id="rooms"></div>
+
+<p><b>Selected Room:</b> <span id="selectedRoom"></span></p>
+
+<h3>Your Details</h3>
+<input type="text" id="name" placeholder="Full Name"><br>
+<input type="text" id="address" placeholder="Address"><br>
+<input type="text" id="aadhar" placeholder="Aadhar ID"><br>
+
+<select id="gender">
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select><br>
+
+<input type="text" id="contact" placeholder="Contact Number"><br>
+<input type="email" id="email" placeholder="Email"><br>
+
+<input type="number" id="days" placeholder="Number of Days"><br>
+
+<p id="total"></p>
+
+<button onclick="book()">Confirm Booking</button>
+<button onclick="window.location.href='home.html'">Cancel</button>
+</div>
+
+<script>
+let selectedRoomName = "";
+let selectedPrice = 0;
+let currentUser = localStorage.getItem("currentUser");
+
+// Show selected  branch
+document.getElementById("branchName").innerText =
+"Branch: " + localStorage.getItem("branch");
+
+// Load rooms
+function loadRooms(){
+    let roomDiv = document.getElementById("rooms");
+
+    for(let i=1;i<=3;i++){
+        roomDiv.innerHTML += `
+        <div class="room" onclick="selectRoom('AC-R${i}',3000,this)">
+        AC Room R${i} - ₹3000/day
+        </div>
+
+        <div class="room" onclick="selectRoom('NONAC-R${i}',1500,this)">
+        Non-AC Room R${i} - ₹1500/day
+        </div>
+        `;
+    }
+}
+loadRooms();
+
+// Selecting room
+function selectRoom(name, price, el){
+    selectedRoomName = name;
+    selectedPrice = price;
+
+    document.getElementById("selectedRoom").innerText =
+    name + " (₹" + price + "/day)";
+
+    let rooms = document.getElementsByClassName("room");
+    for(let r of rooms){
+        r.style.background = "";
+    }
+    el.style.background = "green";
+}
+
+// Calculate total
+document.getElementById("days").addEventListener("input", function(){
+    let d = this.value;
+    if(d > 0 && selectedPrice > 0){
+        document.getElementById("total").innerText =
+        "Total Amount: ₹" + (d * selectedPrice);
+    }
+});
+
+// Booking function
+function book()
+{
+    let date = document.getElementById("date").value;
+    let days = document.getElementById("days").value;
+    let name = document.getElementById("name").value;
+    let address = document.getElementById("address").value;
+    let aadhar = document.getElementById("aadhar").value;
+    let gender = document.getElementById("gender").value;
+    let contact = document.getElementById("contact").value;
+    let email = document.getElementById("email").value;
+
+    if(!selectedRoomName || !date || !days || !name || !address || !aadhar || !gender || !contact || !email){
+        alert("Please fill all details");
+        return;
+    }
+
+    let total = days * selectedPrice;
+
+    let bookings = JSON.parse(localStorage.getItem("allBookings")) || [];
+
+    bookings.push({
+        user: currentUser,
+        branch: localStorage.getItem("branch"),
+        room: selectedRoomName,
+        date: date,
+        days: days,
+        amount: total,
+        name: name,
+        address: address,
+        aadhar: aadhar,
+        gender: gender,
+        contact: contact,
+        email: email
+    });
+
+    localStorage.setItem("allBookings", JSON.stringify(bookings));
+
+    alert("Room booked successfully!");
+    window.location.href = "home.html";
+}
+</script>
+
+</body>
+</html>

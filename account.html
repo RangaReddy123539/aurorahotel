@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Your Account</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+<h2>Your Account</h2>
+
+<h3>Your Bookings</h3>
+<div id="bookingTable"></div>
+
+<h3>Your Details</h3>
+<p id="userDetails"></p>
+
+<h3>Food Orders</h3>
+<p id="foodData"></p>
+
+<button onclick="goHome()">Back</button>
+</div>
+
+<script>
+let currentUser = localStorage.getItem("currentUser");
+
+// ================= BOOKINGS =================
+let bookings = JSON.parse(localStorage.getItem("allBookings")) || [];
+let userBookings = bookings.filter(b => b.user === currentUser);
+
+// Create table
+let table = "<table><tr><th>Branch</th><th>Room</th><th>Date</th><th>Days</th><th>Amount</th><th>Action</th></tr>";
+
+if(userBookings.length === 0)
+{
+    table += "<tr><td colspan='6'>No bookings found</td></tr>";
+}
+
+userBookings.forEach((b, index) =>
+ {
+    table += `<tr>
+    <td>${b.branch}</td>
+    <td>${b.room}</td>
+    <td>${b.date}</td>
+    <td>${b.days}</td>
+    <td>₹${b.amount}</td>
+    <td><button onclick="cancelBooking(${index})">Cancel</button></td>
+    </tr>`;
+});
+
+table += "</table>";
+
+document.getElementById("bookingTable").innerHTML = table;
+
+
+// ================= USER DETAILS =================
+if(userBookings.length > 0)
+{
+    let b = userBookings[userBookings.length - 1];
+
+    document.getElementById("userDetails").innerHTML = `
+    <b>Name:</b> ${b.name}<br>
+    <b>Address:</b> ${b.address}<br>
+    <b>Aadhar:</b> ${b.aadhar}<br>
+    <b>Gender:</b> ${b.gender}<br>
+    <b>Contact:</b> ${b.contact}<br>
+    <b>Email:</b> ${b.email}<br>
+    `;
+}
+ else
+ {
+    document.getElementById("userDetails").innerText = "No user details available.";
+}
+
+
+//  FOOD ORDERS 
+let foodOrders = JSON.parse(localStorage.getItem("food_" + currentUser)) || [];
+
+if(foodOrders.length === 0)
+{
+    document.getElementById("foodData").innerText = "No food ordered";
+} 
+else
+{
+    let text = foodOrders.map(f => f.item + " (Room: " + f.room + ")").join(", ");
+    document.getElementById("foodData").innerText = text;
+}
+
+
+// ================= CANCEL BOOKING =================
+function cancelBooking(index)
+{
+    let bookings = JSON.parse(localStorage.getItem("allBookings")) || [];
+    let userBookings = bookings.filter(b => b.user === currentUser);
+
+    let bookingToCancel = userBookings[index];
+
+    bookings = bookings.filter(b => 
+        !(b.user === bookingToCancel.user &&
+          b.room === bookingToCancel.room &&
+          b.date === bookingToCancel.date)
+    );
+
+    localStorage.setItem("allBookings", JSON.stringify(bookings));
+
+    alert("Booking Cancelled");
+    location.reload();
+}
+
+
+// ================= NAVIGATION =================
+function goHome()
+{
+    window.location.href = "home.html";
+}
+</script>
+
+</body>
+</html>

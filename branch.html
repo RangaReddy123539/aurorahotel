@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Branch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+<h2>Select Branch</h2>
+
+<select id="branch">
+<option>Hyderabad</option>
+<option>Mumbai</option>
+<option>Delhi</option>
+<option>Bangalore</option>
+</select>
+
+<br>
+<button onclick="goBooking()">Proceed</button>
+<button onclick="window.location.href='home.html'">Back</button>
+</div>
+
+<script>
+function goBooking()
+{
+    localStorage.setItem("branch", branch.value);
+    window.location.href = "booking.html";
+}
+</script>
+
+</body>
+</html>

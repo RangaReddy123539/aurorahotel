@@ -1,0 +1,39 @@
+<html>
+<head>
+<title>Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Grand Aurora Hotel</h1>
+
+<div class="container">
+<h2>Login</h2>
+
+<input type="text" id="user" placeholder="Username"><br>
+<input type="password" id="pass" placeholder="Password"><br>
+
+<button onclick="login()">Login</button><br>
+<button onclick="window.location.href='signup.html'">Sign Up</button>
+</div>
+
+<script>
+function login()
+{
+    let u = user.value;
+    let p = pass.value;
+
+    if(localStorage.getItem(u) === p)
+    {
+        localStorage.setItem("currentUser", u);
+        window.location.href = "home.html";
+    } 
+    else 
+    {
+        alert("Invalid login");
+    }
+}
+</script>
+
+</body>
+</html>
